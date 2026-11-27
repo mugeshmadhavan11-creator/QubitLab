@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Qubit Lab — an interactive quantum algorithm learning platform.">
+  <title>Qubit Lab | Learn Quantum Computing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-art">
+      <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+      <div class="auth-copy">
+        <div class="brand brand-large"><span class="brand-mark">Q</span><span>Qubit<span class="brand-light">Lab</span></span></div>
+        <p class="eyebrow">THE QUANTUM LEARNING SPACE</p>
+        <h1>Think beyond<br><span>classical limits.</span></h1>
+        <p class="auth-description">Explore quantum computing through interactive lessons, visual experiments and algorithm simulations.</p>
+        <div class="auth-proof"><span class="proof-dot"></span> A clearer way to understand the quantum world</div>
+      </div>
+      <div class="quantum-art" aria-hidden="true">
+        <div class="art-ring ring-a"></div><div class="art-ring ring-b"></div>
+        <div class="art-core">|ψ⟩</div><i class="particle p1"></i><i class="particle p2"></i><i class="particle p3"></i>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-form-wrap">
+        <div class="mobile-brand brand"><span class="brand-mark">Q</span><span>Qubit<span class="brand-light">Lab</span></span></div>
+        <div class="auth-heading">
+          <p class="eyebrow" id="authEyebrow">WELCOME BACK</p>
+          <h2 id="authTitle">Sign in to your lab</h2>
+          <p id="authSubtitle">Continue your quantum learning journey.</p>
+        </div>
+        <form id="authForm">
+          <div id="nameField" class="field hidden">
+            <label for="authName">Full name</label><input id="authName" type="text" placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="authEmail">Email address</label><input id="authEmail" type="email" placeholder="name@example.com" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="authPassword">Password</label>
+            <div class="password-wrap"><input id="authPassword" type="password" placeholder="Enter your password" required minlength="6" autocomplete="current-password"><button type="button" class="password-toggle" id="togglePassword">Show</button></div>
+          </div>
+          <div id="authError" class="form-message" role="alert"></div>
+          <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch" id="authSwitch">New to Qubit Lab? <button type="button" id="switchAuth">Create an account</button></p>
+        <p class="auth-note">Demo mode: account details are stored only in this browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">Q</span><span>Qubit<span class="brand-light">Lab</span></span></a>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-page="learn"><span class="nav-icon">▤</span> Learning paths</button>
+        <button class="nav-link" data-page="algorithms"><span class="nav-icon">⌘</span> Algorithms</button>
+        <button class="nav-link" data-page="lab"><span class="nav-icon">⌬</span> Quantum lab <span class="nav-tag">BETA</span></button>
+        <button class="nav-link" data-page="quiz"><span class="nav-icon">✓</span> Knowledge check</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><div class="help-icon">✳</div><div><strong>Need a concept explained?</strong><span>Ask the learning assistant.</span></div><button data-page="assistant" class="help-arrow">→</button></div>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile-mini"><div class="avatar" id="miniAvatar">M</div><div class="profile-meta"><strong id="miniName">Learner</strong><span id="miniEmail">learner@email.com</span></div><button class="icon-btn" id="logoutBtn" title="Sign out">↗</button></div>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobileScrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Overview</strong></div></div>
+        <div class="topbar-actions"><span class="status-pill"><i></i> Learning mode</span><button class="icon-btn theme-quick" id="quickTheme" title="Toggle theme">◐</button><button class="avatar avatar-small" id="topAvatar" data-page="settings">M</button></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading heading-row"><div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="welcomeTitle">Good evening, learner.</h1><p class="muted">Your next quantum breakthrough starts here.</p></div><button class="btn btn-primary" data-page="learn">Continue learning <span>→</span></button></div>
+          <div class="hero-card">
+            <div class="hero-content"><span class="hero-kicker">FEATURED LEARNING PATH</span><h2>From bits to<br>qubits.</h2><p>Build a strong foundation in quantum computing, one concept at a time.</p><button class="btn btn-light" data-page="learn">Explore learning path <span>→</span></button></div>
+            <div class="hero-visual" aria-hidden="true"><div class="hero-grid"></div><div class="hero-sphere"><span>|0⟩</span></div><div class="hero-label label-top">SUPERPOSITION</div><div class="hero-label label-bottom">QUBIT STATE</div></div>
+          </div>
+          <div class="section-head"><div><p class="eyebrow">AT A GLANCE</p><h2>Your learning overview</h2></div><span class="muted small">Progress saved on this device</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Lessons completed</span><span class="stat-icon">▤</span></div><strong id="statLessons">0</strong><small>Keep building your foundation</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Learning progress</span><span class="stat-icon">◉</span></div><strong id="statProgress">0%</strong><small>Across the core learning path</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Quiz best score</span><span class="stat-icon">✧</span></div><strong id="statScore">—</strong><small>Your highest knowledge-check score</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel"><div class="panel-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h3>Continue learning</h3></div><button class="text-btn" data-page="learn">View all →</button></div><div id="continueList" class="continue-list"></div></section>
+            <section class="panel next-panel"><p class="eyebrow">A QUICK EXPERIMENT</p><h3>See superposition in action.</h3><p class="muted">Apply a Hadamard gate and explore how a single qubit changes state.</p><div class="mini-equation">H|0⟩ = <span>(|0⟩ + |1⟩) / √2</span></div><button class="btn btn-secondary" data-page="lab">Open quantum lab →</button></section>
+          </div>
+        </section>
+
+        <section class="page" id="page-learn">
+          <div class="page-heading"><p class="eyebrow">STRUCTURED LEARNING</p><h1>Learning paths</h1><p class="muted">Understand the principles before exploring the algorithms.</p></div>
+          <div class="filter-row"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">All modules</button><button class="filter-tab" data-filter="beginner">Beginner</button><button class="filter-tab" data-filter="intermediate">Intermediate</button></div><span class="muted small" id="moduleCount">6 modules</span></div>
+          <div class="module-grid" id="moduleGrid"></div>
+        </section>
+
+        <section class="page" id="page-algorithms">
+          <div class="page-heading"><p class="eyebrow">QUANTUM COMPUTATION</p><h1>Algorithm library</h1><p class="muted">Explore landmark algorithms and the problems they are designed to solve.</p></div>
+          <div class="algorithm-grid" id="algorithmGrid"></div>
+        </section>
+
+        <section class="page" id="page-lab">
+          <div class="page-heading"><p class="eyebrow">EXPERIMENTAL WORKSPACE</p><h1>Quantum lab</h1><p class="muted">Experiment with a one-qubit circuit and observe the measurement probabilities.</p></div>
+          <div class="lab-layout">
+            <section class="panel circuit-panel"><div class="panel-heading"><div><p class="eyebrow">CIRCUIT BUILDER</p><h3>One-qubit experiment</h3></div><button class="text-btn" id="resetCircuit">Reset circuit ↺</button></div>
+              <div class="circuit-stage"><div class="wire-label">q₀</div><div class="circuit-wire"><div class="wire-line"></div><div id="gateSlots" class="gate-slots"></div></div></div>
+              <div class="gate-toolbar"><span class="toolbar-label">ADD A GATE</span><button class="gate-button" data-gate="H"><strong>H</strong><span>Hadamard</span></button><button class="gate-button" data-gate="X"><strong>X</strong><span>Pauli-X</span></button><button class="gate-button" data-gate="Z"><strong>Z</strong><span>Pauli-Z</span></button><button class="gate-button" data-gate="S"><strong>S</strong><span>Phase</span></button></div>
+              <div class="circuit-note">Gates are applied from left to right. This simplified simulator tracks a single qubit state.</div>
+            </section>
+            <section class="panel result-panel"><p class="eyebrow">LIVE SIMULATION</p><h3>Measurement probabilities</h3><div class="probability-row"><div class="prob-label"><span class="state-dot zero"></span> |0⟩ <strong id="probZero">100%</strong></div><div class="progress-track"><div id="barZero" class="progress-fill fill-zero" style="width:100%"></div></div></div><div class="probability-row"><div class="prob-label"><span class="state-dot one"></span> |1⟩ <strong id="probOne">0%</strong></div><div class="progress-track"><div id="barOne" class="progress-fill fill-one" style="width:0%"></div></div></div><div class="state-box"><span>Current state (up to global phase)</span><strong id="stateVector">|ψ⟩ = 1.00|0⟩ + 0.00|1⟩</strong></div><p class="muted tiny">Probabilities are calculated from the simulated state vector. Measurement outcomes are probabilistic; the bars show theoretical probabilities.</p></section>
+          </div>
+          <section class="panel lab-explain"><div><p class="eyebrow">WHAT HAPPENED?</p><h3 id="labExplanationTitle">Initial state: |0⟩</h3><p id="labExplanation" class="muted">A qubit begins in the |0⟩ computational basis state. Add a gate to change its state.</p></div><div class="bloch-placeholder"><div class="bloch-circle"><div class="bloch-axis"></div><div id="blochVector" class="bloch-vector"></div></div><span>Conceptual state view</span></div></section>
+        </section>
+
+        <section class="page" id="page-quiz">
+          <div class="page-heading"><p class="eyebrow">TEST YOUR UNDERSTANDING</p><h1>Knowledge check</h1><p class="muted">A short quiz to reinforce the concepts you've explored.</p></div>
+          <div class="quiz-layout"><section class="panel quiz-panel" id="quizPanel"><div class="quiz-top"><span class="eyebrow" id="quizProgress">QUESTION 1 OF 5</span><span class="quiz-counter" id="quizCounter">01 / 05</span></div><div class="quiz-progress"><div id="quizProgressBar"></div></div><h2 id="quizQuestion">What is a qubit?</h2><div id="quizOptions" class="quiz-options"></div><div class="quiz-footer"><span class="muted tiny" id="quizFeedback">Select one answer to continue.</span><button class="btn btn-primary" id="nextQuestion" disabled>Check answer</button></div></section><aside class="panel quiz-aside"><div class="quiz-aside-icon">✧</div><h3>Learn by testing.</h3><p class="muted">This quiz covers the core ideas of qubits, gates, superposition and quantum algorithms.</p><div class="aside-stat"><strong>5</strong><span>Questions</span></div><div class="aside-stat"><strong>1</strong><span>Attempt at a time</span></div></aside></div>
+        </section>
+
+        <section class="page" id="page-assistant">
+          <div class="page-heading"><p class="eyebrow">LEARNING COMPANION</p><h1>Quantum assistant</h1><p class="muted">Ask a question and get a concise concept explanation.</p></div>
+          <section class="panel assistant-panel"><div class="assistant-intro"><div class="assistant-avatar">✳</div><div><h3>Qubit Guide</h3><span class="online-label">● Available for concept help</span></div></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble assistant-bubble">Hello! I can explain quantum computing concepts, gates and algorithms. What would you like to understand?</div></div><div class="suggestion-row"><button class="suggestion" data-prompt="Explain quantum superposition">What is superposition?</button><button class="suggestion" data-prompt="Explain the Hadamard gate">Hadamard gate</button><button class="suggestion" data-prompt="How does Grover's algorithm work?">Grover's algorithm</button></div><form id="chatForm" class="chat-input"><input id="chatInput" type="text" placeholder="Ask a quantum computing question..." autocomplete="off"><button class="btn btn-primary" type="submit">Send ↑</button></form><p class="tiny muted assistant-disclaimer">This is a local demonstration assistant with predefined explanations, not a connected generative AI model.</p></section>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="muted">Personalize your Qubit Lab workspace.</p></div>
+          <div class="settings-layout"><div class="settings-nav panel"><button class="settings-tab active" data-settings="appearance">◐ <span>Appearance</span></button><button class="settings-tab" data-settings="account">◎ <span>Account</span></button><button class="settings-tab" data-settings="learning">▤ <span>Learning</span></button></div>
+            <div class="panel settings-content">
+              <div class="settings-section active" id="settings-appearance"><p class="eyebrow">INTERFACE</p><h3>Appearance</h3><p class="muted">Choose how Qubit Lab looks on this device.</p><div class="setting-row"><div><strong>Theme</strong><span>Switch between light, dark or system appearance.</span></div><select id="themeSelect" class="select-control"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div><div class="setting-row"><div><strong>Accent colour</strong><span>Choose the highlight colour used across the interface.</span></div><div class="color-options"><button class="color-choice active" data-color="violet" aria-label="Violet"></button><button class="color-choice" data-color="blue" aria-label="Blue"></button><button class="color-choice" data-color="teal" aria-label="Teal"></button><button class="color-choice" data-color="amber" aria-label="Amber"></button></div></div><div class="setting-row"><div><strong>Text size</strong><span>Adjust the interface text scale.</span></div><select id="fontSelect" class="select-control"><option value="normal">Default</option><option value="large">Large</option></select></div><div class="setting-row"><div><strong>Reduce motion</strong><span>Minimize non-essential interface animations.</span></div><label class="switch"><input id="motionToggle" type="checkbox"><span></span></label></div></div>
+              <div class="settings-section" id="settings-account"><p class="eyebrow">YOUR PROFILE</p><h3>Account details</h3><p class="muted">Update the name displayed in your workspace.</p><div class="field"><label for="profileName">Display name</label><input id="profileName" type="text"></div><div class="field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" disabled></div><button class="btn btn-primary" id="saveProfile">Save changes</button><p class="tiny muted" id="profileMessage"></p><div class="danger-zone"><div><strong>Sign out</strong><span>Return to the sign-in screen on this device.</span></div><button class="btn btn-secondary" id="settingsLogout">Sign out</button></div></div>
+              <div class="settings-section" id="settings-learning"><p class="eyebrow">LEARNING PREFERENCES</p><h3>Learning settings</h3><p class="muted">Manage your local learning progress.</p><div class="setting-row"><div><strong>Show learning tips</strong><span>Display contextual guidance in learning modules.</span></div><label class="switch"><input id="tipsToggle" type="checkbox" checked><span></span></label></div><div class="danger-zone"><div><strong>Reset learning progress</strong><span>Clear completed lessons and quiz results from this browser.</span></div><button class="btn btn-danger" id="resetProgress">Reset progress</button></div></div>
+            </div>
+          </div>
+        </section>
+        <footer class="footer"><span>Qubit Lab <span class="footer-dot">·</span> Learn the quantum world.</span><span>Educational demonstration platform</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="lessonModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lessonTitle"><div class="modal-backdrop" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow" id="lessonLevel">FOUNDATION</p><h2 id="lessonTitle">Lesson title</h2><div id="lessonBody" class="lesson-body"></div><div class="modal-footer"><span class="tiny muted" id="lessonDuration"></span><button class="btn btn-primary" id="completeLesson">Mark as completed ✓</button></div></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
